@@ -1,0 +1,23 @@
+{
+  "model": "claude-sonnet-4-6",
+  "permissions": {
+    "allow": [
+      "Read",
+      "WebFetch(domain:agents.tokyofuturo.xyz)",
+      "WebFetch(domain:rpc.mainnet.chain.robinhood.com)"
+    ],
+    "deny": [
+      "Read(.env)"
+    ]
+  },
+  "mcpServers": {
+    "tokyo-futuro": {
+      "type": "http",
+      "url": "https://agents.tokyofuturo.xyz/mcp"
+    },
+    "tokyo-start": {
+      "type": "http",
+      "url": "https://agents.tokyofuturo.xyz/start/mcp"
+    }
+  }
+}

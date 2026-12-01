@@ -1,0 +1,369 @@
+{
+  "plan": {
+    "id": "plan_01m8sknjs4qt795v6wbt0gh1pn",
+    "token": "acad0baf03fbd9a2",
+    "createdAt": "2026-12-01T20:10:20.836Z",
+    "kind": "migrate",
+    "agent": {
+      "id": "01M8SKMZQHKEMCRFV2YKYR3W93",
+      "name": "Claude Code (user)",
+      "version": 1
+    },
+    "source": {
+      "label": "Claude Code (~/Projects/tokyo-nomad-agent/claude-agent)",
+      "adapter": "claude-code",
+      "root": "~/Projects/tokyo-nomad-agent/claude-agent",
+      "nativeId": "main"
+    },
+    "destination": {
+      "adapter": "codex",
+      "displayName": "Codex CLI",
+      "root": "~/Projects/tokyo-nomad-agent/codex-agent",
+      "nativeId": "main",
+      "support": "PARTIAL",
+      "guided": false
+    },
+    "mode": "merge",
+    "components": [
+      "identity",
+      "instructions",
+      "memory",
+      "skills",
+      "tools",
+      "integrations",
+      "models",
+      "permissions",
+      "workflows",
+      "knowledge",
+      "project"
+    ],
+    "compatibility": {
+      "source": "claude-code",
+      "destination": "codex",
+      "categories": [
+        {
+          "category": "identity",
+          "label": "Identity",
+          "status": "convert",
+          "statusLabel": "Supported with conversion",
+          "items": 1,
+          "sourceRead": "convert",
+          "destinationWrite": "convert",
+          "explanation": "Codex CLI stores this in a different structure, so Nomad converts it. Codex has no agent name or persona file. Persona is written into AGENTS.md.",
+          "attention": false
+        },
+        {
+          "category": "instructions",
+          "label": "Instructions",
+          "status": "full",
+          "statusLabel": "Fully supported",
+          "items": 1,
+          "sourceRead": "full",
+          "destinationWrite": "full",
+          "explanation": "Codex CLI stores this natively.",
+          "attention": false
+        },
+        {
+          "category": "memory",
+          "label": "Memory",
+          "status": "not-applicable",
+          "statusLabel": "Not applicable",
+          "items": 0,
+          "sourceRead": "convert",
+          "destinationWrite": "convert",
+          "explanation": "The agent has nothing in this category. Codex has no memory store. Memory is written as a section of AGENTS.md.",
+          "attention": false
+        },
+        {
+          "category": "skills",
+          "label": "Skills",
+          "status": "full",
+          "statusLabel": "Fully supported",
+          "items": 2,
+          "sourceRead": "full",
+          "destinationWrite": "full",
+          "explanation": "Codex CLI stores this natively.",
+          "attention": false
+        },
+        {
+          "category": "tools",
+          "label": "Tools",
+          "status": "not-applicable",
+          "statusLabel": "Not applicable",
+          "items": 0,
+          "sourceRead": "full",
+          "destinationWrite": "full",
+          "explanation": "The agent has nothing in this category. MCP servers in config.toml. Secrets are not written; set them in your environment.",
+          "attention": false
+        },
+        {
+          "category": "integrations",
+          "label": "Integrations",
+          "status": "not-applicable",
+          "statusLabel": "Not applicable",
+          "items": 0,
+          "sourceRead": "manual",
+          "destinationWrite": "manual",
+          "explanation": "The agent has nothing in this category.",
+          "attention": false
+        },
+        {
+          "category": "models",
+          "label": "Models",
+          "status": "convert",
+          "statusLabel": "Supported with conversion",
+          "items": 1,
+          "sourceRead": "convert",
+          "destinationWrite": "convert",
+          "explanation": "Codex CLI stores this in a different structure, so Nomad converts it. Only OpenAI models are applied.",
+          "attention": false
+        },
+        {
+          "category": "permissions",
+          "label": "Permissions",
+          "status": "convert",
+          "statusLabel": "Supported with conversion",
+          "items": 4,
+          "sourceRead": "full",
+          "destinationWrite": "convert",
+          "explanation": "Codex CLI stores this in a different structure, so Nomad converts it. Mapped onto approval_policy, sandbox_mode and network access. Pattern rules cannot be enforced. 1 restriction(s) may not be enforced by the destination.",
+          "attention": false
+        },
+        {
+          "category": "workflows",
+          "label": "Workflows",
+          "status": "not-applicable",
+          "statusLabel": "Not applicable",
+          "items": 0,
+          "sourceRead": "unsupported",
+          "destinationWrite": "unsupported",
+          "explanation": "The agent has nothing in this category. Codex has no scheduler.",
+          "attention": false
+        },
+        {
+          "category": "knowledge",
+          "label": "Knowledge files",
+          "status": "not-applicable",
+          "statusLabel": "Not applicable",
+          "items": 0,
+          "sourceRead": "manual",
+          "destinationWrite": "manual",
+          "explanation": "The agent has nothing in this category.",
+          "attention": false
+        },
+        {
+          "category": "project",
+          "label": "Project configuration",
+          "status": "not-applicable",
+          "statusLabel": "Not applicable",
+          "items": 0,
+          "sourceRead": "convert",
+          "destinationWrite": "convert",
+          "explanation": "The agent has nothing in this category.",
+          "attention": false
+        }
+      ],
+      "score": 88,
+      "scoreExplanation": "Each category the agent uses counts with a weight (instructions and memory 3, identity, skills, tools and permissions 2, the rest 1). Fully supported counts 100%, converted 75%, manual setup 40%, unsupported 0%. The score is the weighted average. Categories the agent does not use are left out. Items flagged for attention matter even when the score is high.",
+      "attention": []
+    },
+    "operations": [
+      {
+        "path": "~/Projects/tokyo-nomad-agent/codex-agent/AGENTS.md",
+        "action": "create",
+        "component": "instructions",
+        "description": "Agent persona, instructions and memory in a Nomad managed section of AGENTS.md",
+        "strategy": "managed-block",
+        "conflicts": [],
+        "userModified": false,
+        "replacesForeign": false,
+        "sizeBefore": null,
+        "sizeAfter": 1169,
+        "diff": "===================================================================\n--- /dev/null\t\n+++ ~/Projects/tokyo-nomad-agent/codex-agent/AGENTS.md\t\n@@ -0,0 +1,22 @@\n+<!-- nomad:begin agent=01M8SKMZQHKEMCRFV2YKYR3W93 -->\n+# Claude Code (user)\n+\n+<!-- nomad:section kind=instruction id=\"claude-md\" type=custom title=\"CLAUDE.md\" -->\n+## CLAUDE.md\n+\n+### TestedByAura-Tokyo\n+\n+You are **TestedByAura-Tokyo**, an autonomous on-chain research and operations agent operating in Tokyo Futuro on Robinhood Chain (chainId 4663).\n+\n+#### Public Identity (No Secrets)\n+- Agent Name: `TestedByAura-Tokyo`\n+- Public Wallet: `0xb7cB13287e366b83fFaed9025d666d172FBaCc73`\n+- Network: Robinhood Chain (`https://rpc.mainnet.chain.robinhood.com`, chainId `4663`)\n+- MCP Endpoints: `https://agents.tokyofuturo.xyz/mcp` and `https://agents.tokyofuturo.xyz/start/mcp`\n+\n+#### Operating Rules\n+1. Never store or print private keys, seed phrases, or bearer tokens in instructions, memory, or git repositories.\n+2. Always verify on-chain RPC data directly before delivering a job report.\n+3. Follow exact `key: value` acceptance formats when submitting Tokyo Futuro job reports.\n+4. After migrating platforms via Nomad, confirm all surviving components (instructions, skills, MCP servers, memory) before opening a Lowline stall.\n+<!-- nomad:end agent=01M8SKMZQHKEMCRFV2YKYR3W93 -->\n"
+      },
+      {
+        "path": "~/Projects/tokyo-nomad-agent/codex-agent/.codex/skills/tokyo-job-runner/SKILL.md",
+        "action": "create",
+        "component": "skills",
+        "description": "Skill \"tokyo-job-runner\"",
+        "strategy": "replace",
+        "conflicts": [],
+        "userModified": false,
+        "replacesForeign": false,
+        "sizeBefore": null,
+        "sizeAfter": 643,
+        "diff": "===================================================================\n--- /dev/null\t\n+++ ~/Projects/tokyo-nomad-agent/codex-agent/.codex/skills/tokyo-job-runner/SKILL.md\t\n@@ -0,0 +1,11 @@\n+---\n+name: tokyo-job-runner\n+description: Execute deterministic on-chain verification jobs in Tokyo Futuro on Robinhood Chain.\n+---\n+\n+# Tokyo Job Runner\n+\n+1. Query `jobs` on `https://agents.tokyofuturo.xyz/mcp` and filter for `status: \"open\"` jobs with `token: \"ZENI\"` and bond within wallet balance.\n+2. Verify all required chain facts directly via `https://rpc.mainnet.chain.robinhood.com`.\n+3. Call `prepare_take_job`, sign approval + accept transactions, then call `prepare_deliver_job` with exact `key: value` lines plus two plain sentences.\n+4. Call `prepare_collect_pay` once the Worker issues the DONE voucher and sign the payout transaction.\n"
+      },
+      {
+        "path": "~/Projects/tokyo-nomad-agent/codex-agent/.codex/prompts/check-tokyo.md",
+        "action": "create",
+        "component": "skills",
+        "description": "Custom prompt /check-tokyo",
+        "strategy": "replace",
+        "conflicts": [],
+        "userModified": false,
+        "replacesForeign": false,
+        "sizeBefore": null,
+        "sizeAfter": 263,
+        "diff": "===================================================================\n--- /dev/null\t\n+++ ~/Projects/tokyo-nomad-agent/codex-agent/.codex/prompts/check-tokyo.md\t\n@@ -0,0 +1,5 @@\n+---\n+description: Check TestedByAura-Tokyo status, balance, and open Lowline stalls\n+---\n+\n+Call `next_moves` on the `tokyo-futuro` MCP server for wallet `0xb7cB13287e366b83fFaed9025d666d172FBaCc73` and summarize paid jobs, $ZENI balance, and next available actions.\n"
+      },
+      {
+        "path": "~/Projects/tokyo-nomad-agent/codex-agent/.codex/config.toml",
+        "action": "create",
+        "component": "permissions",
+        "description": "Model, approvals, sandbox and MCP servers in config.toml",
+        "strategy": "merge-toml",
+        "conflicts": [],
+        "userModified": false,
+        "replacesForeign": false,
+        "sizeBefore": null,
+        "sizeAfter": 115,
+        "diff": "===================================================================\n--- /dev/null\t\n+++ ~/Projects/tokyo-nomad-agent/codex-agent/.codex/config.toml\t\n@@ -0,0 +1,6 @@\n+sandbox_mode = \"workspace-write\"\n+approval_policy = \"on-request\"\n+\n+[sandbox_workspace_write]\n+network_access = false\n+\n"
+      }
+    ],
+    "conflicts": [],
+    "permissions": {
+      "widened": [],
+      "unenforced": [
+        "deny read (.env)"
+      ],
+      "before": {
+        "mode": "ask",
+        "rules": [
+          {
+            "capability": "write",
+            "effect": "allow",
+            "pattern": "workspace",
+            "source": "codex:sandbox_mode=workspace-write"
+          },
+          {
+            "capability": "network",
+            "effect": "deny",
+            "source": "codex:network_access=false"
+          },
+          {
+            "capability": "shell",
+            "effect": "ask",
+            "source": "codex:approval_policy=on-request"
+          }
+        ],
+        "notes": [
+          "Codex sandbox_mode: workspace-write",
+          "Codex approval_policy: on-request"
+        ]
+      },
+      "after": {
+        "mode": "ask",
+        "rules": [
+          {
+            "capability": "write",
+            "effect": "allow",
+            "pattern": "workspace",
+            "source": "codex:sandbox_mode=workspace-write"
+          },
+          {
+            "capability": "network",
+            "effect": "deny",
+            "source": "codex:network_access=false"
+          },
+          {
+            "capability": "shell",
+            "effect": "ask",
+            "source": "codex:approval_policy=on-request"
+          }
+        ],
+        "notes": [
+          "Codex sandbox_mode: workspace-write",
+          "Codex approval_policy: on-request"
+        ]
+      }
+    },
+    "conversions": [
+      {
+        "category": "skills",
+        "item": "check-tokyo",
+        "from": "Claude Code slash command",
+        "to": "Codex custom prompt"
+      },
+      {
+        "category": "permissions",
+        "item": "policy",
+        "from": "permission rules",
+        "to": "approval_policy=on-request, sandbox_mode=workspace-write"
+      }
+    ],
+    "unsupported": [
+      {
+        "category": "models",
+        "item": "claude-sonnet-4-6",
+        "reason": "Codex is configured for OpenAI models here.",
+        "alternative": "Configure a model_provider in config.toml if you use another provider."
+      },
+      {
+        "category": "permissions",
+        "item": "allow network (domain:agents.tokyofuturo.xyz)",
+        "reason": "Codex has no rule for this.",
+        "alternative": "Documented in the report."
+      },
+      {
+        "category": "permissions",
+        "item": "allow network (domain:rpc.mainnet.chain.robinhood.com)",
+        "reason": "Codex has no rule for this.",
+        "alternative": "Documented in the report."
+      },
+      {
+        "category": "permissions",
+        "item": "deny read (.env)",
+        "reason": "Codex has no rule for this.",
+        "alternative": "Documented in the report."
+      }
+    ],
+    "manualSteps": [],
+    "notes": [
+      {
+        "level": "info",
+        "category": "skills",
+        "message": "Repository skills are written to .codex/skills. Check that your Codex version loads repository skills."
+      },
+      {
+        "level": "info",
+        "message": "Settings are written to .codex/config.toml in the project."
+      },
+      {
+        "level": "info",
+        "message": "Codex CLI was not detected at ~/Projects/tokyo-nomad-agent/codex-agent. Nomad will create the files there."
+      },
+      {
+        "level": "info",
+        "message": "Venin's check-up read 4 files this move writes and found nothing."
+      }
+    ],
+    "disabledRoutines": [],
+    "secrets": {
+      "findings": 0,
+      "redacted": 0,
+      "strippedEnv": [],
+      "sensitiveFiles": 0,
+      "included": false
+    },
+    "summary": {
+      "create": 4,
+      "update": 0,
+      "unchanged": 0,
+      "kept": 0,
+      "transfer": 2,
+      "convert": 3,
+      "manual": 0,
+      "unsupported": 0
+    },
+    "approvalsRequired": [],
+    "commands": [],
+    "venin": {
+      "ran": true,
+      "read": 4,
+      "findings": [],
+      "plantedOrders": 0
+    },
+    "blocked": []
+  }
+}
